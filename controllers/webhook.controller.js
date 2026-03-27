@@ -40,8 +40,8 @@ export const clerkWebHook = async (req, res) => {
             clerkUserId: evt.data.id,
         });
 
-        await Post.deleteMany({ user: deletedUser._id });
-        await Comment.deleteMany({ user: deletedUser._id });
+        await Post.deleteMany({ user: deleteUser._id });
+        await Comment.deleteMany({ user: deleteUser._id });
     }
 
     return res.status(200).json({
